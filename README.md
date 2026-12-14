@@ -2,7 +2,9 @@
 
 An end-to-end automated internship documentation, CPMK/RPL mapping, administrative form generation, report writing, and presentation system powered by **Antigravity (AGY)** and tailored for **STUN** students under **`KEP-276/PKN/2025`** (built for D-IV Akuntansi Sektor Publik and adaptable to any study program).
 
-Designed specifically for **complete beginners with zero prior knowledge of AI agents, Git, or Python**—whether you are **starting before your internship with no Proposal yet ("from zero")**, **currently interning with raw daily logs or Excel notes**, or **finishing up and needing submission-ready Word reports, 7 official forms, live Zotero citations, and editable presentation slides**.
+Designed specifically for **complete beginners with zero prior knowledge of AI agents, Git, or Python**, whether you are **starting before your internship with no Proposal yet ("from zero")**, **currently interning with raw daily logs or Excel notes**, or **finishing up and needing submission-ready Word reports, 7 official forms, live Zotero citations, and editable presentation slides**.
+
+> **Scope Note (Focused & Lightweight Kit):** **My-Gang 2627** is intentionally built as a lighter, local-first internship toolkit rather than a full research/thesis suite. Everything runs directly inside your laptop folder (`Proposal`, `CPMK/RPL`, `7 KEP-276 Forms`, `Word Report`, `Zotero/Mendeley`, and `PPT/Canva`). It intentionally **does not include** a companion Notion database template, Obsidian vault sync setup, or a video walkthrough.
 
 ---
 
