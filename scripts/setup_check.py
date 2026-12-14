@@ -37,6 +37,10 @@ def main() -> int:
     soffice = shutil.which("soffice") or shutil.which("libreoffice")
     print(f"LibreOffice: {'OK (' + soffice + ')' if soffice else 'Not found (optional)'}")
 
+    opt_mods = [("pandas", "pandas"), ("statsmodels", "statsmodels"), ("scipy", "scipy")]
+    opt_ready = [pkg for mod, pkg in opt_mods if importlib.util.find_spec(mod) is not None]
+    print(f"Quant/Research packages (optional, install on demand): {', '.join(opt_ready) if opt_ready else 'none installed yet (only needed for regression/data modeling)'}")
+
     logo = root / "templates" / "assets" / "logo_pknstan.png"
     print(f"Logo asset: {'OK' if logo.exists() else 'MISSING'}")
 

@@ -4,7 +4,7 @@ An end-to-end automated internship documentation, CPMK/RPL mapping, administrati
 
 Designed specifically for **complete beginners with zero prior knowledge of AI agents, Git, or Python**, whether you are **starting before your internship with no Proposal yet ("from zero")**, **currently interning with raw daily logs or Excel notes**, or **finishing up and needing submission-ready Word reports, 7 official forms, live Zotero citations, and editable presentation slides**.
 
-> **Scope Note (Focused & Lightweight Kit):** **My-Gang 2627** is intentionally built as a lighter, local-first internship toolkit rather than a full research/thesis suite. Everything runs directly inside your laptop folder (`Proposal`, `CPMK/RPL`, `7 KEP-276 Forms`, `Word Report`, `Zotero/Mendeley`, and `PPT/Canva`). It intentionally **does not include** a companion Notion database template, Obsidian vault sync setup, or a video walkthrough.
+> **Scope Note (Focused & Lightweight Kit):** **My-Gang 2627** is intentionally built as a lighter, local-first internship toolkit rather than a full thesis suite. Everything runs directly inside your laptop folder (`Proposal`, `CPMK/RPL`, `7 KEP-276 Forms`, `Empirical/Literature Research`, `Word Report`, `Zotero/Mendeley`, and `PPT/Canva`). It intentionally **does not include** a companion Notion database template, Obsidian vault sync setup, or a video walkthrough.
 
 ---
 
@@ -49,7 +49,7 @@ Designed specifically for **complete beginners with zero prior knowledge of AI a
 | **Phase 0 (Onboarding & Pre-Internship Guide)** | Runs `setup_check.py`, scans existing files, builds `magang_config.json`, calibrates your author voice (`05. Voice Reference/`), and—if you have no proposal yet—helps choose a partner unit, checks 20 CPMK alignment, and exports **`Proposal_Magang.docx`**. | Yes (from zero or existing files) |
 | **Phase 1 (CPMK & RPL Magang I)** | Maps your daily tasks/projects to **15+ of 20 CPMKs (75%)** including all mandatory & concentration-specific CPMKs (`Audit`/`PPPN`/`Sisfo` or `custom_cpmk_catalog`), proactively closes any CPMK gaps, and builds **`Lembar_Penilaian_RPL_Asesor.docx` (Lampiran C)**. | Yes |
 | **Phase 2 (All 7 Official `KEP-276` Forms)** | Transforms raw notes/WhatsApp logs/Excel dumps into formal Indonesian and generates every official form separately in `04. Output/`. | Yes (standalone form mode supported) |
-| **Phase 3 (Report Drafting Bab I–IV)** | Reuses your Proposal (if any), enriches unit profile/org chart (`Gambar II.1` square-box vector chart) via official web sources, optionally finds 5–10 scholarly papers + policy news, drafts deep Chapters I–IV + Abstracts + Appendices, and audits pronouns/anti-AI/anonymization. | Yes |
+| **Phase 3 (Report Drafting Bab I–IV)** | Reuses your Proposal (if any), enriches unit profile/org chart (`Gambar II.1` square-box vector chart) via official web sources, optionally finds 5–10 scholarly papers + policy news (plus full econometrics/data modeling when your internship topic involves empirical research), drafts deep Chapters I–IV + Abstracts + Appendices, and audits pronouns/anti-AI/anonymization. | Yes |
 | **Phase 4 (Compile `.docx`, Verify & `.pptx`)** | Compiles submission-ready **`Laporan_Magang.docx`** (`4-3-4-3 cm`, `7.5 cm` chapter tops, native Word multilevel numbering, live Zotero fields), refreshes TOC/TOF via Word COM, verifies `verify_magang_docx.py`, and builds an editable **`Paparan_Magang.pptx`** across 3 design tracks. | Yes |
 
 ---
@@ -92,7 +92,7 @@ Once your `Laporan_Magang.docx` is finalized, **My-Gang 2627** generates a 100% 
 * `03. Drafts/` — Markdown chapters (`00_Kata_Pengantar.md`, `01_Bab_1...`–`04_Bab_4...`, `99_Lampiran.md`), optional `optional_proposal/`, and `slides_spec.json`.
 * `04. Output/` — Generated `Proposal_Magang.docx`, `Laporan_Magang.docx`, all 7 official `.docx` forms, and `Paparan_Magang.pptx`.
 * `05. Voice Reference/` — Place 1–2 of your own earlier essays/KTTA here for writing-style calibration.
-* `.agents/skills/` — **10 bundled skills** (`magang-autopilot`, `pkn-stan-magang-writer`, `magang-pptx-builder`, `canva-magang-studio`, `humanizer-indonesia`, `academic-writing-skills`, `lit-review-assistant`, `paper-review`, `paper-summarize`, `research-hub`).
+* `.agents/skills/` — **17 bundled skills** covering end-to-end orchestration, academic writing, literature discovery, research design, and quantitative econometrics (`magang-autopilot`, `pkn-stan-magang-writer`, `magang-pptx-builder`, `canva-magang-studio`, `humanizer-indonesia`, `academic-writing-skills`, `lit-review-assistant`, `paper-review`, `paper-summarize`, `research-hub`, `gap-to-topic`, `research-design-helper`, `working-with-data`, `python-panel-data`, `r-econometrics`, `stata-regression`, `econ-visualization`).
 * `scripts/` — Ready-to-run Python utilities (`build_forms_docx.py`, `build_magang_docx.py`, `verify_magang_docx.py`, `update_word_fields.py`, `cpmk_rpl_mapper.py`, `audit_manuscript.py`, `generate_org_chart.py`, `search_papers.py`, `build_zotero_map.py`, `build_magang_pptx.py`, `pptx_kit.py`, `inspect_pptx_design.py`, `verify_pptx.py`, `render_pptx_qa.py`, `setup_check.py`).
 * `templates/` — Official PKN STAN emblems (`assets/`) and `custom_pptx_reference/` drop-in folder for custom deck styling.
 

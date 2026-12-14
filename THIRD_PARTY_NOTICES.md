@@ -1,6 +1,6 @@
 # Third-Party Notices & Attributions
 
-The **AGY Magang Starter Kit** combines original internship documentation, form-generation, and report-building workflows (`KEP-276/PKN/2025`) with permissive open-source agent skills licensed under **MIT** and **Apache License 2.0**.
+The **AGY Magang Starter Kit** combines original internship documentation, form-generation, and report-building workflows (`KEP-276/PKN/2025`) with permissive open-source agent skills licensed under **MIT**, **Apache License 2.0**, and **CC0 1.0 Universal**.
 
 ---
 
@@ -32,13 +32,15 @@ The **AGY Magang Starter Kit** combines original internship documentation, form-
   * `.agents/skills/paper-summarize/` (evidence-located summary of regulations, reports, and supporting papers)
   * `.agents/skills/paper-review/` (critical review of Bab III case analysis and recommendations)
   * `.agents/skills/research-hub/references/` (`research-protocol.md` and `source-claim-audit.md` evidence contracts)
+  * `.agents/skills/gap-to-topic/` (topic & research-gap vetting before committing)
+  * `.agents/skills/research-design-helper/` (structured 5-segment study & hypothesis framing)
 * **Compliance Note:** Original MIT `LICENSE` files are preserved inside every directory above.
 
-### C. EconAgentSkills (`EconAgentSkills`) — Literature Review Assistant
+### C. EconAgentSkills (`EconAgentSkills`) — Literature & Econometrics Suite
 * **Author / Copyright Holder:** Jonas Weinert (`@JonasWeinert`) and contributors
 * **Upstream Repository:** <https://github.com/JonasWeinert/EconAgentSkills>
 * **License:** **CC0 1.0 Universal (Public Domain Dedication)**
-* **Location in This Repo:** `.agents/skills/lit-review-assistant/` (original `LICENSE` preserved inside).
+* **Location in This Repo:** `.agents/skills/lit-review-assistant/`, `.agents/skills/working-with-data/`, `.agents/skills/python-panel-data/`, `.agents/skills/r-econometrics/`, `.agents/skills/stata-regression/`, and `.agents/skills/econ-visualization/` (original `LICENSE` preserved inside each directory).
 
 ### D. Canva Skills (`canva-sdks/canva-skills`)
 * **Author / Copyright Holder:** Canva
