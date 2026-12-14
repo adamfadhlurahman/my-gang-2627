@@ -22,5 +22,7 @@ venv/
 05. Voice Reference/*
 !05. Voice Reference/.gitkeep
 magang_config.json
+.kit_backup_outputs/
+.kit_output_manifest.json
 .DS_Store
 Thumbs.db

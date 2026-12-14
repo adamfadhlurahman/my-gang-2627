@@ -523,7 +523,13 @@ def main() -> int:
     parser.add_argument("--design-spec", type=pathlib.Path, default=pathlib.Path("04. Output/design_spec.json"))
     parser.add_argument("--output", type=pathlib.Path, default=pathlib.Path("04. Output/Paparan_Magang.pptx"))
     parser.add_argument("--mode", choices=("laporan", "proposal"), default="laporan")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing manually edited or untracked PPTX after user confirmation")
     args = parser.parse_args()
+
+    from output_guard import check_overwrite_allowed, record_output
+
+    ws_root = args.config.resolve().parent if args.config.exists() else SCRIPTS_DIR.parent
+    check_overwrite_allowed(args.output, workspace_root=ws_root, force=args.force)
 
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     slides_spec = json.loads(args.slides_json.read_text(encoding="utf-8")) if args.slides_json and args.slides_json.exists() else None
@@ -532,6 +538,7 @@ def main() -> int:
     base_dir = args.slides_json.resolve().parent if args.slides_json else args.config.resolve().parent
 
     build_pptx(cfg, slides_spec, args.output, theme, base_dir=base_dir, mode=args.mode)
+    record_output(args.output, workspace_root=ws_root, generator=f"build_magang_pptx.py:{args.mode}")
     print(f"BUILT_PPTX: {args.output.resolve()}")
     return 0
 

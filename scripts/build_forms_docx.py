@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -947,7 +948,31 @@ def main() -> int:
     )
     parser.add_argument("--data-dir", type=Path, default=Path("02. Logbook & Konsultasi"))
     parser.add_argument("--output-dir", type=Path, default=Path("04. Output"))
+    parser.add_argument("--force", action="store_true", help="Overwrite existing manually edited or untracked form DOCX files after user confirmation")
     args = parser.parse_args()
+
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from output_guard import check_overwrite_allowed, record_output
+
+    ws_root = args.config.resolve().parent if args.config.exists() else Path(__file__).resolve().parent.parent
+    planned_outputs: list[Path] = []
+    if args.form in ("peminatan", "all"):
+        planned_outputs.append(args.output_dir / "Formulir_Peminatan_Magang.docx")
+    if args.form in ("logbook", "all"):
+        planned_outputs.append(args.output_dir / "Logbook_Magang.docx")
+    if args.form in ("konsultasi", "all"):
+        planned_outputs.append(args.output_dir / "Lembar_Konsultasi_DPM.docx")
+        planned_outputs.append(args.output_dir / "Lembar_Konsultasi_PL.docx")
+    if args.form in ("rpl", "all"):
+        planned_outputs.append(args.output_dir / "Lembar_Penilaian_RPL_Asesor.docx")
+    if args.form in ("penilaian_dpm", "all"):
+        planned_outputs.append(args.output_dir / "Lembar_Penilaian_DPM.docx")
+    if args.form in ("penilaian_pl", "all"):
+        planned_outputs.append(args.output_dir / "Lembar_Penilaian_PL.docx")
+    for p in planned_outputs:
+        check_overwrite_allowed(p, workspace_root=ws_root, force=args.force)
 
     cfg = _load_json(args.config)
     catalog_path = Path(__file__).resolve().parent / "cpmk_catalog.json"
@@ -991,6 +1016,7 @@ def main() -> int:
 
     for path, markers in built_checks:
         verify_form_docx(path, markers, st_name)
+        record_output(path, workspace_root=ws_root, generator=f"build_forms_docx.py:{args.form}")
 
     print(f"FORMS_BUILT: {args.form} ({len(built_checks)} files) -> {args.output_dir.resolve()}")
     return 0

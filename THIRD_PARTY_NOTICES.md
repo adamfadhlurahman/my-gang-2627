@@ -9,7 +9,7 @@ The **AGY Magang Starter Kit** combines original internship documentation, form-
 * `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `PROJECT_STATUS.md`, `.gitignore`, `LICENSE`
 * `.agents/rules/magang-guard.md` & `.agents/AGENT_POLICY.md`
 * `.agents/skills/magang-autopilot/`, `.agents/skills/pkn-stan-magang-writer/`, `.agents/skills/magang-pptx-builder/`
-* `scripts/` (`build_magang_docx.py`, `build_forms_docx.py`, `verify_magang_docx.py`, `update_word_fields.py`, `cpmk_rpl_mapper.py`, `cpmk_catalog.json`, `audit_manuscript.py`, `build_magang_pptx.py`, `pptx_kit.py`, `inspect_pptx_design.py`, `verify_pptx.py`, `render_pptx_qa.py`, `generate_org_chart.py`, `search_papers.py`, `build_zotero_map.py`, `generate_citation_specs.py`, `setup_check.py`, `setup.ps1`, `setup.sh`)
+* `scripts/` (`build_magang_docx.py`, `build_forms_docx.py`, `output_guard.py`, `verify_magang_docx.py`, `update_word_fields.py`, `cpmk_rpl_mapper.py`, `cpmk_catalog.json`, `audit_manuscript.py`, `build_magang_pptx.py`, `pptx_kit.py`, `inspect_pptx_design.py`, `verify_pptx.py`, `render_pptx_qa.py`, `generate_org_chart.py`, `search_papers.py`, `build_zotero_map.py`, `generate_citation_specs.py`, `setup_check.py`, `setup.ps1`, `setup.sh`)
 * `magang_config.example.json`, `02. Logbook & Konsultasi/*.example.json`, `templates/assets/logo_pknstan.png`
 
 ---

@@ -25,3 +25,6 @@ trigger: always_on
 5. **Form Sequence & Deferred Presentation Rule:**
    - Ask early whether the student has raw notes/records to generate **Lampiran H (Logbook)** and **Lampiran I (Lembar Konsultasi DPM & PL)**, and offer to build them cleanly.
    - **Defer PPT:** Focus on making the Laporan `.docx` 100% mature and verified first; only offer `Paparan_Magang.pptx` (`.agents/skills/magang-pptx-builder/SKILL.md`) once the report is finalized.
+6. **Mandatory Anti-Overwrite Output Guard (`scripts/output_guard.py`):**
+   - `build_magang_docx.py`, `build_forms_docx.py`, `build_magang_pptx.py`, `update_word_fields.py`, and `pptx_kit.save_presentation_guarded` track SHA-256 checksums in `.kit_output_manifest.json` before overwriting any existing `.docx` or `.pptx`.
+   - Whenever any script exits with `[GUARD_BLOCKED]` (exit code `2` — manual user edits detected or existing untracked file), **NEVER silently pass `--force`**. Stop, inform the student in friendly Bahasa Indonesia which file has manual/existing edits, and ask explicitly whether to **(1) overwrite with backup snapshot** (`--force`), **(2) write to a new filename** (`--output`), or **(3) cancel**.

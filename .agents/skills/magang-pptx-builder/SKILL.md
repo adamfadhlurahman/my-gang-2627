@@ -44,6 +44,7 @@ Before designing slides, check `magang_config.json` (`presentation.design_mode`)
    - Dark-fill cards (`add_dark_card`) automatically render crisp white body text + high-contrast accent headers.
    - Zero em-dash (`—`), zero AI clichés, zero `saya/aku/kita/kami/Anda` on visible slide faces, natural spoken Indonesian **Speaker Notes** (`notes_slide`) on every slide, and 1-to-1 `[n]` <-> `Sumber:` traceability grounded in `03. Drafts/` (with **zero taxpayer/client PII**).
 5. **Mandatory Multi-Gate Audit & Visual PNG QA Loop:**
+   *(Respect `scripts/output_guard.py`: never overwrite an existing user-edited `.pptx` silently with `--force`; ask the student before replacing manual edits.)*
    Never hand a `.pptx` to the student until BOTH checks pass and every rendered slide PNG has been inspected:
    ```powershell
    python scripts/verify_pptx.py "04. Output/Paparan_Magang.pptx"

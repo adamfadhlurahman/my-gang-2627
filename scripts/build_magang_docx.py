@@ -16,6 +16,7 @@ import json
 import random
 import re
 import string
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -1502,9 +1503,19 @@ def main() -> int:
     parser.add_argument("--drafts", type=Path, default=Path("03. Drafts"))
     parser.add_argument("--output", type=Path, default=Path("04. Output/Laporan_Magang.docx"))
     parser.add_argument("--mode", choices=("laporan", "proposal"), default="laporan")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing manually edited or untracked output DOCX after user confirmation")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from output_guard import check_overwrite_allowed, record_output
+
+    cfg_path = args.config.resolve() if args.config.exists() else args.config
+    ws_root = cfg_path.parent if cfg_path.exists() else root
+    check_overwrite_allowed(args.output, workspace_root=ws_root, force=args.force)
+
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     logo_off = root / "templates" / "assets" / "logo_pknstan_official.jpg"
     logo_bw = root / "templates" / "assets" / "logo_pknstan_bw.png"
@@ -1515,6 +1526,7 @@ def main() -> int:
     else:
         build_laporan(cfg, args.drafts, args.output, logo)
 
+    record_output(args.output, workspace_root=ws_root, generator=f"build_magang_docx.py:{args.mode}")
     print(f"BUILT_DOCX: {args.output.resolve()}")
     return 0
 

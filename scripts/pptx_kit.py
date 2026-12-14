@@ -1115,3 +1115,26 @@ def reorder_slide(prs: Presentation, old_idx: int, new_idx: int) -> None:
     el = sld_id_lst[old_idx]
     sld_id_lst.remove(el)
     sld_id_lst.insert(new_idx, el)
+
+
+def save_presentation_guarded(
+    prs: Presentation,
+    out_path: str | pathlib.Path,
+    workspace_root: str | pathlib.Path | None = None,
+    force: bool = False,
+    generator: str = "pptx_kit",
+) -> pathlib.Path:
+    """Save `prs` only if overwrite guard passes, then record its SHA-256 fingerprint."""
+    import sys
+
+    scripts_dir = str(pathlib.Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from output_guard import check_overwrite_allowed, record_output
+
+    target = pathlib.Path(out_path)
+    check_overwrite_allowed(target, workspace_root=workspace_root, force=force)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    prs.save(str(target))
+    record_output(target, workspace_root=workspace_root, generator=generator)
+    return target

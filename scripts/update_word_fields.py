@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import platform
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -110,17 +111,28 @@ def main() -> int:
     parser.add_argument("docx", type=Path, help="Path to .docx file")
     parser.add_argument("--author", type=str, default="", help="Student name to lock into core.xml")
     parser.add_argument("--pdf", type=Path, default=None, help="Optional PDF export path")
+    parser.add_argument("--force", action="store_true", help="Refresh existing manually edited or untracked output DOCX after user confirmation")
     args = parser.parse_args()
 
     if not args.docx.exists():
         print(f"ERROR: File not found: {args.docx}")
         return 1
 
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    from output_guard import check_overwrite_allowed, record_output
+
+    ws_root = Path(__file__).resolve().parent.parent
+    check_overwrite_allowed(args.docx, workspace_root=ws_root, force=args.force)
+
     ok, msg = update_fields_word_com(args.docx, export_pdf=args.pdf)
     print(msg)
     if args.author:
         _sync_core_author(args.docx, args.author)
         print(f"CORE_AUTHOR_SYNCED: {args.author}")
+    if args.docx.exists():
+        record_output(args.docx, workspace_root=ws_root, generator="update_word_fields.py")
     return 0 if ok else 1
 
 
