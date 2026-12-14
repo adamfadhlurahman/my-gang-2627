@@ -1,0 +1,33 @@
+{
+  "catatan": "Proses bimbingan berjalan lancar sesuai lini masa KEP-276/PKN/2025 dengan pembatasan ketat terhadap data identifikasi entitas non-publik.",
+  "meetings": [
+    {
+      "pertemuan": "I",
+      "tanggal": "18 Nov 2026",
+      "rencana_label": "Rencana-I:",
+      "rencana": "Penentuan topik kajian reviu berbasis risiko, pemetaan minimal 15 CPMK termasuk CPMK wajib konsentrasi, serta penyusunan kerangka Bab I."
+    },
+    {
+      "pertemuan": "II",
+      "tanggal": "10 Des 2026",
+      "realisasi_label": "Realisasi-I:",
+      "realisasi": "Topik disetujui DPM, 15 CPMK telah dipetakan ke aktivitas unit, dan draf Bab I serta Bab II selesai disusun.",
+      "rencana_label": "Rencana-II:",
+      "rencana": "Pendalaman data agregat kasus pengawasan dan penyusunan draf awal Bab III Pembahasan."
+    },
+    {
+      "pertemuan": "III",
+      "tanggal": "15 Jan 2027",
+      "realisasi_label": "Realisasi-II:",
+      "realisasi": "Data agregat unit terkumpul tanpa kebocoran data rahasia dan Bab III Pembahasan telah disinkronkan dengan landasan teori.",
+      "rencana_label": "Rencana-III:",
+      "rencana": "Penajaman rekomendasi, penyusunan Bab IV, kelengkapan lampiran, serta verifikasi sitasi Zotero dan batas kemiripan."
+    },
+    {
+      "pertemuan": "IV",
+      "tanggal": "10 Feb 2027",
+      "realisasi_label": "Realisasi-III:",
+      "realisasi": "Naskah lengkap Laporan Magang (Bab I sampai IV), daftar pustaka, dan bahan presentasi disetujui siap diujikan."
+    }
+  ]
+}

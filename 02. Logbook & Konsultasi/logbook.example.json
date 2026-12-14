@@ -1,0 +1,17 @@
+[
+  {
+    "tanggal": "13 November 2026",
+    "uraian": "Mengikuti orientasi unit kerja, pengenalan struktur organisasi, serta mempelajari pedoman reviu laporan keuangan berbasis risiko.",
+    "output": "Ringkasan alur proses bisnis dan daftar regulasi acuan unit."
+  },
+  {
+    "tanggal": "20 November 2026",
+    "uraian": "Membantu tim menyusun kertas kerja pemetaan titik kritis risiko salah saji pada akun belanja modal dan persediaan.",
+    "output": "Draf matriks risiko awal per komponen akun."
+  },
+  {
+    "tanggal": "27 November 2026",
+    "uraian": "Melakukan kompilasi tindak lanjut temuan pengawasan tahun sebelumnya dengan tetap menjaga kerahasiaan data entitas.",
+    "output": "Rekapitulasi agregat status tindak lanjut rekomendasi."
+  }
+]

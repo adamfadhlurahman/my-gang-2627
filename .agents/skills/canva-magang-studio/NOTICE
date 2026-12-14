@@ -1,0 +1,16 @@
+Apache License 2.0 Attribution Notice
+
+This skill directory bundles and adapts portions of Canva's official `canva-skills`
+repository (<https://github.com/canva-sdks/canva-skills>), Copyright Canva, licensed
+under the Apache License, Version 2.0 (see `LICENSE` in this directory).
+
+Included Apache-2.0 reference materials in `references/`:
+  - canva-agent-guide.md   (from plugins/canva/skills/canva-agent-guide/SKILL.md)
+  - canva-edit-design.md   (from plugins/canva/skills/canva-edit-design/SKILL.md)
+  - canva-design-feedback.md (from plugins/canva/skills/canva-design-feedback/SKILL.md)
+  - canva-brand-check.md   (from plugins/canva/skills/canva-brand-check/SKILL.md)
+  - canva-cli.md           (from plugins/canva/skills/canva-cli/SKILL.md)
+
+Local starter-kit additions in `SKILL.md` add PKN STAN thesis data grounding,
+token-efficient session caching / bounded async polling rules, Indonesian
+anti-AI-slop copy hygiene, and Track 3B Canva-to-PPTX upgrade bridging.

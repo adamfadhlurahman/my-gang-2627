@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.docx
+!templates/**/*.docx
+*.pdf
+*.pptx
+01. Mitra & Referensi/*
+!01. Mitra & Referensi/.gitkeep
+02. Logbook & Konsultasi/*.json
+!02. Logbook & Konsultasi/*.example.json
+03. Drafts/*.md
+03. Drafts/*.json
+03. Drafts/optional_proposal/*
+!03. Drafts/.gitkeep
+!03. Drafts/optional_proposal/.gitkeep
+!03. Drafts/*.example.json
+04. Output/*
+!04. Output/.gitkeep
+05. Voice Reference/*
+!05. Voice Reference/.gitkeep
+magang_config.json
+.DS_Store
+Thumbs.db

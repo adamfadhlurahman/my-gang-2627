@@ -1,0 +1,57 @@
+{
+  "student": {
+    "name": "Budi Santoso",
+    "npm": "4122200001",
+    "program_studi": "Diploma IV Akuntansi Sektor Publik",
+    "konsentrasi": "Audit",
+    "kelas": "9-01",
+    "asal_instansi": "Direktorat Jenderal Pajak"
+  },
+  "institution": {
+    "kementerian": "KEMENTERIAN KEUANGAN REPUBLIK INDONESIA",
+    "badan": "BADAN PENDIDIKAN DAN PELATIHAN KEUANGAN",
+    "kampus": "POLITEKNIK KEUANGAN NEGARA STAN",
+    "kota": "Tangerang Selatan",
+    "tahun": "2027"
+  },
+  "mitra_magang": {
+    "nama_instansi": "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+    "unit_divisi": "Direktorat Pengawasan Akuntabilitas Program Lintas Sektoral Pembangunan",
+    "alamat": "Jl. Pramuka No. 33, Jakarta Timur",
+    "tanggal_mulai": "13 November 2026",
+    "tanggal_selesai": "20 Februari 2027",
+    "jam_kerja": "08.00 - 16.30 WIB"
+  },
+  "supervisors": {
+    "dpm_name": "Dr. Ahmad Fauzi, S.E., M.Ak.",
+    "dpm_nip": "197805122003121001",
+    "pl_name": "Rina Wulandari, S.ST., Ak., M.Sc.",
+    "pl_nip": "198309152006022001",
+    "pl_jabatan": "Auditor Madya",
+    "kaprodi_name": "Dr. Maman Suhendra, S.ST., Ak., M.P.P.",
+    "kaprodi_nip": "197609031996021001",
+    "tanggal_pengesahan": "25 Februari 2027"
+  },
+  "report": {
+    "mode": "laporan",
+    "title": "ANALISIS PENERAPAN REVIU LAPORAN KEUANGAN BERBASIS RISIKO PADA DIREKTORAT PENGAWASAN AKUNTABILITAS BPKP",
+    "topic_summary": "Reviu laporan keuangan berbasis risiko serta mitigasi temuan berulang pada instansi mitra.",
+    "language": "id",
+    "keywords": [
+      "Reviu Laporan Keuangan",
+      "Manajemen Risiko",
+      "Pengawasan Intern",
+      "Akuntabilitas Publik"
+    ],
+    "selected_cpmk_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16],
+    "custom_cpmk_catalog": null,
+    "custom_chapters": null
+  },
+  "presentation": {
+    "design_mode": "stan_default",
+    "font_head": "SF Pro Display",
+    "font_body": "SF Pro Text",
+    "campus_logo": "templates/assets/logo_pknstan.png",
+    "footer_tagline": "pknstan.ac.id   |   #PKNSTANberKARAKTER"
+  }
+}

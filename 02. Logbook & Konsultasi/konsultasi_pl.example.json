@@ -1,0 +1,33 @@
+{
+  "catatan": "Seluruh data pengawasan yang digunakan dalam laporan magang telah melalui proses agregasi dan anonimisasi sesuai persetujuan unit.",
+  "meetings": [
+    {
+      "pertemuan": "I",
+      "tanggal": "19 Nov 2026",
+      "rencana_label": "Rencana-I:",
+      "rencana": "Penjelasan profil unit, tupoksi pengawasan lintas sektoral, dan penentuan batasan data yang aman diolah dalam laporan."
+    },
+    {
+      "pertemuan": "II",
+      "tanggal": "12 Des 2026",
+      "realisasi_label": "Realisasi-I:",
+      "realisasi": "Bagan struktur organisasi, alur penciptaan nilai unit, dan ruang lingkup studi kasus telah dikonfirmasi PL.",
+      "rencana_label": "Rencana-II:",
+      "rencana": "Reviu ketepatan analisis proses bisnis reviu berbasis risiko serta validasi kendala operasional di lapangan."
+    },
+    {
+      "pertemuan": "III",
+      "tanggal": "18 Jan 2027",
+      "realisasi_label": "Realisasi-II:",
+      "realisasi": "Uraian kasus pada Bab III telah divalidasi kesesuaiannya dengan praktik kerja nyata di unit mitra.",
+      "rencana_label": "Rencana-III:",
+      "rencana": "Finalisasi usulan rekomendasi praktis bagi mitra dan persiapan simulasi paparan evaluasi."
+    },
+    {
+      "pertemuan": "IV",
+      "tanggal": "12 Feb 2027",
+      "realisasi_label": "Realisasi-III:",
+      "realisasi": "Draf akhir Laporan Magang dan bahan paparan telah disetujui PL untuk tahap penilaian."
+    }
+  ]
+}

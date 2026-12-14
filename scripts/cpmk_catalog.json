@@ -1,0 +1,33 @@
+{
+  "regulation": "KEP-276/PKN/2025",
+  "min_cpmk_required": 15,
+  "mandatory_all": [7, 8],
+  "mandatory_choice_all": [12, 13],
+  "mandatory_by_konsentrasi": {
+    "Audit": [15, 16],
+    "PPPN": [17, 18],
+    "Sisfo": [19, 20]
+  },
+  "cpmk": [
+    {"id": 1, "text": "Menerapkan dan membiasakan diri dalam berpikir, bersikap, dan bertindak sesuai dengan nilai-nilai Pancasila", "cpl": ["CPL1 (S1)", "CPL2 (S2)", "CPL39 (ASP-P26)"], "scope": "Semua"},
+    {"id": 2, "text": "Memiliki sikap antusias dan kemandirian dalam belajar dan bekerja", "cpl": ["CPL3 (S3)", "CPL37 (ASP-P23)"], "scope": "Semua"},
+    {"id": 3, "text": "Mampu bekerja sama dalam tim yang penuh keberagaman, secara profesional dan bertanggung jawab", "cpl": ["CPL4 (S4)", "CPL5 (S5)", "CPL8 (ST-K3)", "CPL11 (ST-K6)"], "scope": "Semua"},
+    {"id": 4, "text": "Mampu menerapkan teori manajemen dalam pemecahan masalah berdasarkan disiplin ilmu yang dimilikinya", "cpl": ["CPL6 (ST-K1)", "CPL9 (ST-K4)", "CPL27 (ASP-K26)", "CPL37 (ASP-P23)"], "scope": "Semua"},
+    {"id": 5, "text": "Mampu berkomunikasi dalam bahasa Indonesia dan/atau bahasa Inggris secara lisan maupun tulisan secara efektif", "cpl": ["CPL7 (ST-K2)", "CPL12 (ST-K7)", "CPL13 (ST-K8)"], "scope": "Semua"},
+    {"id": 6, "text": "Mampu mengambil keputusan berdasarkan pertimbangan rasional", "cpl": ["CPL10 (ST-K5)", "CPL37 (ASP-P23)"], "scope": "Semua"},
+    {"id": 7, "text": "Memahami praktik pengelolaan keuangan negara", "cpl": ["CPL14 (ASP-K5)", "CPL28 (P1)", "CPL29 (ASP-P5)", "CPL38 (ASP-P25)"], "scope": "Mandatory semua konsentrasi"},
+    {"id": 8, "text": "Memahami dan mempraktikkan etika profesi dan anti korupsi", "cpl": ["CPL1 (S1)", "CPL2 (S2)", "CPL26 (ASP-K25)", "CPL37 (ASP-P23)"], "scope": "Mandatory semua konsentrasi"},
+    {"id": 9, "text": "Mampu memberikan pelayanan prima kepada pemangku kepentingan", "cpl": ["CPL1 (S1)", "CPL2 (S2)", "CPL3 (S3)", "CPL4 (S4)", "CPL5 (S5)"], "scope": "Semua"},
+    {"id": 10, "text": "Mampu menunjukkan ide dan gagasan yang inovatif dalam peningkatan kinerja sektor publik", "cpl": ["CPL3 (S3)", "CPL21 (ASP-K16)", "CPL27 (ASP-K26)"], "scope": "Semua"},
+    {"id": 11, "text": "Memahami konsep pengendalian manajemen sektor publik", "cpl": ["CPL9 (ST-K4)", "CPL14 (ASP-K5)", "CPL29 (ASP-P5)"], "scope": "Semua"},
+    {"id": 12, "text": "Mampu mempraktikkan penyusunan laporan keuangan entitas pemerintah dan/atau entitas publik lainnya", "cpl": ["CPL16 (ASP-K7)", "CPL17 (ASP-K8)", "CPL31 (ASP-P8)"], "scope": "Salah satu wajib semua konsentrasi"},
+    {"id": 13, "text": "Mampu menganalisis laporan keuangan pemerintah dan/atau entitas publik lainnya", "cpl": ["CPL9 (ST-K4)", "CPL11 (ST-K6)", "CPL13 (ST-K8)", "CPL34 (ASP-P16)"], "scope": "Salah satu wajib semua konsentrasi"},
+    {"id": 14, "text": "Memahami konsep dan praktik manajemen risiko", "cpl": ["CPL19 (ASP-K14)"], "scope": "Semua"},
+    {"id": 15, "text": "Memahami isu-isu terkini (kontemporer) dalam akuntansi pemerintah dan/atau entitas publik lainnya antara lain dalam bentuk reviu temuan dan rekomendasi audit", "cpl": ["CPL18 (ASP-K9)", "CPL30 (ASP-P7)"], "scope": "Salah satu wajib Audit"},
+    {"id": 16, "text": "Mampu melakukan audit pada entitas pemerintah dan/atau entitas publik lainnya", "cpl": ["CPL13 (ST-K8)", "CPL14 (ASP-K5)", "CPL15 (ASP-K6)", "CPL20 (ASP-K15)"], "scope": "Salah satu wajib Audit"},
+    {"id": 17, "text": "Mampu menerapkan pengetahuan dalam optimalisasi penerimaan negara", "cpl": ["CPL21 (ASP-K16)", "CPL22 (ASP-K17)", "CPL23 (ASP-K18)", "CPL34 (ASP-P16)", "CPL35 (ASP-P17)"], "scope": "Salah satu wajib PPPN"},
+    {"id": 18, "text": "Mampu menganalisis kebijakan di bidang ekonomi, fiskal, moneter, dan/atau kebijakan publik lainnya", "cpl": ["CPL15 (ASP-K6)", "CPL22 (ASP-K17)", "CPL34 (ASP-P16)"], "scope": "Salah satu wajib PPPN"},
+    {"id": 19, "text": "Mampu memanfaatkan teknologi informasi dalam penyediaan informasi keuangan untuk dukungan pengambilan keputusan", "cpl": ["CPL24 (ASP-K19)", "CPL25 (ASP-K23)", "CPL32 (ASP-P9)", "CPL33 (ASP-P13)"], "scope": "Salah satu wajib Sisfo"},
+    {"id": 20, "text": "Memahami dan menganalisis tata kelola sistem informasi", "cpl": ["CPL33 (ASP-P13)", "CPL36 (ASP-P19)"], "scope": "Salah satu wajib Sisfo"}
+  ]
+}
