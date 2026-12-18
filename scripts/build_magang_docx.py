@@ -1222,7 +1222,8 @@ def _finalize_package(docx_path: Path, title: str, author: str, keywords: list[s
         "&lt;/data&gt;</vt:lpwstr></property></Properties>"
     ).encode("utf-8")
 
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".docx") as tmp:
+    docx_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(delete=False, suffix=".docx", dir=str(docx_path.parent)) as tmp:
         tmp_path = Path(tmp.name)
     try:
         has_num = False

@@ -76,13 +76,63 @@ def _init_form_doc(margin_lr_cm: float = 2.2, margin_tb_cm: float = 1.8) -> Docu
     return doc
 
 
+TBL_PR_ORDER = [
+    "w:tblStyle",
+    "w:tblpPr",
+    "w:tblOverlap",
+    "w:bidiVisual",
+    "w:tblW",
+    "w:jc",
+    "w:tblCellSpacing",
+    "w:tblInd",
+    "w:tblBorders",
+    "w:shd",
+    "w:tblLayout",
+    "w:tblCellMar",
+    "w:tblLook",
+]
+
+TC_PR_ORDER = [
+    "w:tcW",
+    "w:gridSpan",
+    "w:hMerge",
+    "w:vMerge",
+    "w:tcBorders",
+    "w:shd",
+    "w:noWrap",
+    "w:tcMar",
+    "w:textDirection",
+    "w:tcFitText",
+    "w:vAlign",
+]
+
+
+def _insert_in_order(parent, el, tag_name: str, order: list[str]) -> None:
+    """Replace existing child with same tag and insert in valid OOXML schema order."""
+    old = parent.find(qn(tag_name))
+    if old is not None:
+        parent.remove(old)
+    try:
+        idx = order.index(tag_name)
+    except ValueError:
+        parent.append(el)
+        return
+    for later_tag in order[idx + 1 :]:
+        anchor = parent.find(qn(later_tag))
+        if anchor is not None:
+            anchor.addprevious(el)
+            return
+    parent.append(el)
+
+
 def _set_table_fixed(table, col_widths_cm: list[float]) -> None:
     table.autofit = False
     tblPr = table._tbl.tblPr
-    old_layout = tblPr.find(qn("w:tblLayout"))
-    if old_layout is not None:
-        tblPr.remove(old_layout)
-    tblPr.append(parse_xml(f'<w:tblLayout {nsdecls("w")} w:type="fixed"/>'))
+    _insert_in_order(tblPr, parse_xml(f'<w:tblLayout {nsdecls("w")} w:type="fixed"/>'), "w:tblLayout", TBL_PR_ORDER)
+    tblGrid = table._tbl.tblGrid
+    if tblGrid is not None:
+        for gc, w_cm in zip(tblGrid.iterchildren(), col_widths_cm):
+            gc.set(qn("w:w"), str(int(round(w_cm * 566.9291))))
     for row in table.rows:
         for idx, w_cm in enumerate(col_widths_cm):
             row.cells[idx].width = Cm(w_cm)
@@ -90,9 +140,6 @@ def _set_table_fixed(table, col_widths_cm: list[float]) -> None:
 
 def _set_table_borders(table, sz: int = 4, color: str = "000000") -> None:
     tblPr = table._tbl.tblPr
-    old = tblPr.find(qn("w:tblBorders"))
-    if old is not None:
-        tblPr.remove(old)
     borders = parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
         f'<w:top w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
@@ -103,7 +150,7 @@ def _set_table_borders(table, sz: int = 4, color: str = "000000") -> None:
         f'<w:insideV w:val="single" w:sz="{sz}" w:space="0" w:color="{color}"/>'
         "</w:tblBorders>"
     )
-    tblPr.append(borders)
+    _insert_in_order(tblPr, borders, "w:tblBorders", TBL_PR_ORDER)
 
 
 def _set_cell_borders(
@@ -114,41 +161,31 @@ def _set_cell_borders(
     right: str = 'w:val="single" w:sz="4" w:space="0" w:color="000000"',
 ) -> None:
     tcPr = cell._tc.get_or_add_tcPr()
-    old = tcPr.find(qn("w:tcBorders"))
-    if old is not None:
-        tcPr.remove(old)
-    tcPr.append(
-        parse_xml(
-            f'<w:tcBorders {nsdecls("w")}>'
-            f"<w:top {top}/><w:left {left}/><w:bottom {bottom}/><w:right {right}/>"
-            "</w:tcBorders>"
-        )
+    bdr = parse_xml(
+        f'<w:tcBorders {nsdecls("w")}>'
+        f"<w:top {top}/><w:left {left}/><w:bottom {bottom}/><w:right {right}/>"
+        "</w:tcBorders>"
     )
+    _insert_in_order(tcPr, bdr, "w:tcBorders", TC_PR_ORDER)
 
 
 def _cell_shading(cell, hex_color: str) -> None:
     tcPr = cell._tc.get_or_add_tcPr()
-    old = tcPr.find(qn("w:shd"))
-    if old is not None:
-        tcPr.remove(old)
-    tcPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="{hex_color}"/>'))
+    shd = parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="{hex_color}"/>')
+    _insert_in_order(tcPr, shd, "w:shd", TC_PR_ORDER)
 
 
 def _cell_margins(cell, top_dxa: int = 55, bottom_dxa: int = 55, left_dxa: int = 90, right_dxa: int = 90) -> None:
     tcPr = cell._tc.get_or_add_tcPr()
-    old = tcPr.find(qn("w:tcMar"))
-    if old is not None:
-        tcPr.remove(old)
-    tcPr.append(
-        parse_xml(
-            f'<w:tcMar {nsdecls("w")}>'
-            f'<w:top w:w="{top_dxa}" w:type="dxa"/>'
-            f'<w:left w:w="{left_dxa}" w:type="dxa"/>'
-            f'<w:bottom w:w="{bottom_dxa}" w:type="dxa"/>'
-            f'<w:right w:w="{right_dxa}" w:type="dxa"/>'
-            "</w:tcMar>"
-        )
+    mar = parse_xml(
+        f'<w:tcMar {nsdecls("w")}>'
+        f'<w:top w:w="{top_dxa}" w:type="dxa"/>'
+        f'<w:left w:w="{left_dxa}" w:type="dxa"/>'
+        f'<w:bottom w:w="{bottom_dxa}" w:type="dxa"/>'
+        f'<w:right w:w="{right_dxa}" w:type="dxa"/>'
+        "</w:tcMar>"
     )
+    _insert_in_order(tcPr, mar, "w:tcMar", TC_PR_ORDER)
 
 
 def _row_flags(row, is_header: bool = False, cant_split: bool = True, min_height_cm: float | None = None) -> None:
@@ -187,6 +224,7 @@ def _fill_cell(
         pf = p.paragraph_format
         pf.first_line_indent = Cm(0)
         pf.left_indent = Cm(0)
+        pf.right_indent = Cm(0)
         pf.space_before = Pt(0)
         pf.space_after = Pt(3 if idx < len(paras) - 1 else 0)
         pf.line_spacing = line_spacing
@@ -390,8 +428,8 @@ def build_peminatan(cfg: dict[str, Any], data_path: Path, out_path: Path) -> Non
 
 
 def build_logbook(cfg: dict[str, Any], data_path: Path, out_path: Path) -> None:
-    """Lampiran H KEP-276/PKN/2025 - Format Logbook Mahasiswa."""
-    doc = _init_form_doc(margin_lr_cm=2.2, margin_tb_cm=2.0)
+    """Lampiran H KEP-276/PKN/2025 - Format Logbook Mahasiswa (6-column campus layout)."""
+    doc = _init_form_doc(margin_lr_cm=2.0, margin_tb_cm=1.8)
     st, mitra, sup = cfg["student"], cfg["mitra_magang"], cfg["supervisors"]
 
     p_t = doc.add_paragraph()
@@ -401,9 +439,10 @@ def build_logbook(cfg: dict[str, Any], data_path: Path, out_path: Path) -> None:
     _set_form_font(p_t.add_run("LOGBOOK AKTIVITAS MAGANG MAHASISWA\nPOLITEKNIK KEUANGAN NEGARA STAN"), size_pt=11.0, bold=True)
 
     entries = _load_json(data_path) if data_path.exists() else [
-        {"tanggal": "13 November 2026", "uraian": "Orientasi unit kerja mitra magang dan pengenalan proses bisnis.", "output": "Ringkasan alur kerja unit."}
+        {"no": 1, "tanggal": "13 Nov 2026", "hadir": "Y", "uraian": "Orientasi unit kerja mitra magang dan pengenalan proses bisnis.", "output": "Ringkasan alur kerja unit."}
     ]
 
+    mitra_label = f"{mitra['nama_instansi']} ({mitra['unit_divisi']})" if mitra.get("unit_divisi") else mitra["nama_instansi"]
     tbl_id = doc.add_table(rows=1, cols=1)
     tbl_id.alignment = WD_TABLE_ALIGNMENT.CENTER
     _set_table_borders(tbl_id, sz=4, color="000000")
@@ -413,47 +452,51 @@ def build_logbook(cfg: dict[str, Any], data_path: Path, out_path: Path) -> None:
         [
             ("Nama Mahasiswa", st["name"]),
             ("NIM", st["npm"]),
-            ("Mitra Magang", f"{mitra['nama_instansi']} ({mitra['unit_divisi']})"),
+            ("Mitra Magang", mitra_label),
             ("Nama DPM", sup["dpm_name"]),
             ("Nama PL", sup["pl_name"]),
         ],
-        col_w=(3.4, 0.35, 12.25),
-        size_pt=10.0,
+        col_w=(3.2, 0.35, 13.05),
+        size_pt=9.5,
     )
-    _set_table_fixed(tbl_id, [16.6])
+    _set_table_fixed(tbl_id, [17.0])
 
     p_gap = doc.add_paragraph()
     p_gap.paragraph_format.space_before = Pt(0)
-    p_gap.paragraph_format.space_after = Pt(0)
+    p_gap.paragraph_format.space_after = Pt(4)
     p_gap.paragraph_format.line_spacing = 1.0
     _set_form_font(p_gap.add_run(""), size_pt=2.0)
 
-    tbl = doc.add_table(rows=1 + max(len(entries), 1), cols=3)
+    tbl = doc.add_table(rows=1 + max(len(entries), 1), cols=6)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     _set_table_borders(tbl, sz=4, color="000000")
 
     # Row 0 of data table: guaranteed repeated header on multi-page Logbooks
-    _row_flags(tbl.rows[0], is_header=True, cant_split=True, min_height_cm=0.72)
-    headers = ["Tanggal", "Uraian Kegiatan", "Output/Hasil"]
+    _row_flags(tbl.rows[0], is_header=True, cant_split=True, min_height_cm=0.80)
+    headers = ["No", "Tanggal", "Hadir\n(Y/T)", "Uraian Kegiatan", "Output/Hasil", "Paraf\nPL"]
     for idx, h_txt in enumerate(headers):
         c = tbl.rows[0].cells[idx]
         _cell_shading(c, "D9D9D9")
-        _fill_cell(c, h_txt, size_pt=10.0, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, pad=(65, 65, 80, 80))
+        _fill_cell(c, h_txt, size_pt=9.5, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, line_spacing=1.08, pad=(70, 70, 60, 60))
 
     for ri, ent in enumerate(entries, 1):
-        _row_flags(tbl.rows[ri], cant_split=True, min_height_cm=0.85)
-        vals = [ent.get("tanggal", ""), ent.get("uraian", ""), ent.get("output", "")]
+        _row_flags(tbl.rows[ri], cant_split=True, min_height_cm=0.72)
+        no_val = str(ent.get("no") if ent.get("no") is not None else ri)
+        hadir_val = str(ent.get("hadir") or "Y").strip()
+        vals = [no_val, ent.get("tanggal", ""), hadir_val, ent.get("uraian", ""), ent.get("output", ""), ent.get("paraf", "")]
         for ci, val in enumerate(vals):
+            is_center = ci in (0, 1, 2, 5)
             _fill_cell(
                 tbl.rows[ri].cells[ci],
                 val,
-                size_pt=9.5,
-                align=WD_ALIGN_PARAGRAPH.CENTER if ci == 0 else WD_ALIGN_PARAGRAPH.LEFT,
-                valign=WD_ALIGN_VERTICAL.CENTER if ci == 0 else WD_ALIGN_VERTICAL.TOP,
-                pad=(60, 60, 85, 85),
+                size_pt=8.8 if ci == 1 else 8.9 if ci in (3, 4) else 9.0,
+                align=WD_ALIGN_PARAGRAPH.CENTER if is_center else WD_ALIGN_PARAGRAPH.LEFT,
+                valign=WD_ALIGN_VERTICAL.CENTER if is_center else WD_ALIGN_VERTICAL.TOP,
+                line_spacing=1.14,
+                pad=(65, 65, 50 if is_center else 85, 50 if is_center else 85),
             )
 
-    _set_table_fixed(tbl, [3.2, 7.8, 5.6])
+    _set_table_fixed(tbl, [0.85, 2.25, 1.55, 6.45, 4.25, 1.65])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_path))
     _set_core_metadata(out_path, "Logbook Aktivitas Magang", st["name"], ["Logbook", "Magang"])
@@ -987,7 +1030,7 @@ def main() -> int:
     if args.form in ("logbook", "all"):
         out = args.output_dir / "Logbook_Magang.docx"
         build_logbook(cfg, args.data_dir / "logbook.json", out)
-        built_checks.append((out, ["LOGBOOK AKTIVITAS MAGANG MAHASISWA", "Tanggal", "Uraian Kegiatan", "Output/Hasil"]))
+        built_checks.append((out, ["LOGBOOK AKTIVITAS MAGANG MAHASISWA", "No", "Tanggal", "Hadir", "Uraian Kegiatan", "Output/Hasil", "Paraf"]))
 
     if args.form in ("konsultasi", "all"):
         sup = cfg["supervisors"]
