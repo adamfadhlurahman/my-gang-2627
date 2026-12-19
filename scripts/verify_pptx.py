@@ -42,6 +42,7 @@ AI_SLOP_RE = re.compile(
 )
 PRONOUN_RE = re.compile(r"\b(saya|aku|kita|kami|anda)\b", re.IGNORECASE)
 CITATION_RE = re.compile(r"\[(\d+(?:[–,-]\d+)*)\]")
+ASCII_MATH_RE = re.compile(r"(?:\bCO2e?\b|<=|>=|!=)")
 
 
 def _expand_citation_tokens(text: str) -> set[int]:
@@ -147,6 +148,18 @@ def audit_pptx(
 
             if shp.shape_type == MSO_SHAPE_TYPE.PICTURE and sy >= 1.10:
                 has_picture = True
+                if (
+                    s_idx >= 2
+                    and not is_footer_or_source
+                    and sy >= 1.15
+                    and tf_chars >= 80
+                    and tf_bold_chars == tf_chars
+                ):
+                    warnings.append(
+                        f"Slide {s_idx} shape[{shp_idx}]: flat all-bold body block ({tf_chars} chars) '{tf_sample[:50]}'. "
+                        "Separate bold heading from regular muted description for clear visual hierarchy."
+                    )
+
             if shp.has_table:
                 has_table = True
 
@@ -170,14 +183,31 @@ def audit_pptx(
                         break
 
             if shp.has_text_frame:
+                tf_chars = 0
+                tf_bold_chars = 0
+                tf_sample = ""
                 for p in shp.text_frame.paragraphs:
                     full_p = "".join(r.text for r in p.runs)
                     if full_p.strip():
                         lines_for_citation.append(full_p.strip())
+                        if not tf_sample:
+                            tf_sample = full_p.strip()
                     if "—" in full_p:
                         errors.append(f"Slide {s_idx} shape[{shp_idx}]: em-dash ('—') in '{full_p[:60]}'.")
                     if _has_markup_leak(full_p):
                         errors.append(f"Slide {s_idx} shape[{shp_idx}]: unparsed markup leak in '{full_p[:60]}'.")
+                    if not is_footer_or_source and full_p.count("|") >= 2:
+                        errors.append(
+                            f"Slide {s_idx} shape[{shp_idx}]: fake pipe ('|') table/strip detected in '{full_p[:60]}'. "
+                            "Use add_styled_table() or hairline-separated native columns instead."
+                        )
+                    if not is_footer_or_source:
+                        am = ASCII_MATH_RE.search(full_p)
+                        if am:
+                            warnings.append(
+                                f"Slide {s_idx} shape[{shp_idx}]: raw ASCII notation '{am.group(0)}' in '{full_p[:60]}'. "
+                                "Use native subscript/superscript (CO~2~e) or Unicode math (≤, ≥, ≠)."
+                            )
                     ph = PLACEHOLDER_RE.search(full_p)
                     if ph:
                         errors.append(f"Slide {s_idx} shape[{shp_idx}]: placeholder/TODO '{ph.group(0)}' left in slide.")
@@ -192,6 +222,10 @@ def audit_pptx(
                     for r in p.runs:
                         if not r.text.strip():
                             continue
+                        rlen = len(r.text.strip())
+                        tf_chars += rlen
+                        if r.font.bold:
+                            tf_bold_chars += rlen
                         if _get_run_baseline(r) != 0:
                             continue
                         pt = r.font.size.pt if r.font.size else None
@@ -210,6 +244,18 @@ def audit_pptx(
                                     f"Slide {s_idx} shape[{shp_idx}]: WCAG contrast {cr:.2f}:1 < {min_cr:.1f}:1 "
                                     f"(#{rgb_str(tc)} on #{rgb_str(eff_bg)}): '{r.text.strip()[:30]}'"
                                 )
+
+                if (
+                    s_idx >= 2
+                    and not is_footer_or_source
+                    and sy >= 1.15
+                    and tf_chars >= 80
+                    and tf_bold_chars == tf_chars
+                ):
+                    warnings.append(
+                        f"Slide {s_idx} shape[{shp_idx}]: flat all-bold body block ({tf_chars} chars) '{tf_sample[:50]}'. "
+                        "Separate bold heading from regular muted description for clear visual hierarchy."
+                    )
 
             if shp.has_table:
                 for r_i, row in enumerate(shp.table.rows):
@@ -318,7 +364,7 @@ def main() -> None:
         sys.exit(1)
 
     print(f"[PASS] {args.pptx.name} ({n_slides} slides):")
-    print(f"       - Citation parity [n] vs Sumber: OK | Markup leaks: 0 | Contrast errors: 0")
+    print(f"       - Citation parity [n] vs Sumber: OK | Markup leaks: 0 | Fake '|' tables: 0 | Contrast errors: 0")
     print(f"       - Readability floor (body>={args.min_body_pt}pt, table>={args.min_table_pt}pt): OK | Em-dash/AI placeholders: 0")
 
 

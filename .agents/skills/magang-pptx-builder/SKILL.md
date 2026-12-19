@@ -28,7 +28,7 @@ Before designing slides, check `magang_config.json` (`presentation.design_mode`)
 
 ## 2. Non-Negotiable Craft & Quality Guardrails (All Tracks)
 
-1. **100% Native Editable Objects (`scripts/pptx_kit.py`):** Use `add_cover_slide`, `add_chrome`, `add_tint_band`, `add_dark_card`, `add_circle_num`, `add_arrow_right`, `add_arrow_down`, `add_kpi_stack`, `add_styled_table`, `add_closing_slide`, and `add_picture_fit(..., auto_trim=True)`. Never screenshot tables or paste images of body text.
+1. **100% Native Editable Objects (`scripts/pptx_kit.py`, `v1.6.2` Cross-Track Craft Floor):** Use `add_cover_slide`, `add_chrome`, `add_tint_band`, `add_dark_card`, `add_circle_num`, `add_arrow_right`, `add_arrow_down`, `add_kpi_stack`, `add_styled_table(..., highlight_rows=...)`, `add_closing_slide`, and `add_picture_fit(..., auto_trim=True, snap_bg_hex=theme.canvas_hex)` (uses `scripts/snap_canvas_bg.py` so zero box seams appear around illustrations). Never use fake `|` pipe tables, flat all-bold walls, raw ASCII math (`CO2`, `<=`, `>=`, `!=`), screenshots of tables, or images of body text (`verify_pptx.py` blocks/flags all four).
 2. **Legible Typography Floor (Zero Tiny Print):**
    - Cover title: `25–30 pt` | Slide title: `20–24 pt` (`>= 18 pt` floor)
    - Section headings / sub-blocks: `12.5–15.0 pt`

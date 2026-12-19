@@ -8,7 +8,7 @@ license: Apache-2.0
 
 Activate whenever the student wants to build or edit their **Paparan Magang** slides in Canva during **Phase 4**, or shares a Canva link (`canva.com/design/...`, `canva.link/...`) to populate, review, restyle, or export their internship presentation.
 
-> **Reference Attribution (Apache-2.0):** Detailed official Canva MCP & CLI procedures live in `./references/` (`canva-agent-guide.md`, `canva-edit-design.md`, `canva-design-feedback.md`, `canva-brand-check.md`, `canva-cli.md`), read **strictly on demand** only when that step is executed so idle context overhead stays near zero.
+> **First-Try Craft Playbook (Mandatory):** Always read [`references/canva-craft-playbook.md`](./references/canva-craft-playbook.md) before editing any Canva slide (split bold/regular hierarchy, zero fake `|` pipe tables, real Unicode math `CO₂`/`≤`/`≥`/`≠`, `scripts/snap_canvas_bg.py` seamless illustration blending, `300 DPI` clip-free charts, and art-director thumbnail critic gate). Detailed official Canva MCP & CLI procedures live in `./references/` (`canva-agent-guide.md`, `canva-edit-design.md`, `canva-design-feedback.md`, `canva-brand-check.md`, `canva-cli.md`), read **strictly on demand** only when that step is executed so idle context overhead stays near zero.
 
 ---
 

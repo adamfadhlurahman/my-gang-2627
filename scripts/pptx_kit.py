@@ -701,9 +701,17 @@ def add_styled_table(
     font_size: float = 9.4,
     center_cols: set[int] | None = None,
     bold_first_col: bool = True,
+    highlight_rows: set[int] | None = None,
+    highlight_color: RGBColor | str | None = None,
 ):
     """Build a crisp horizontal-ruled zebra table complying with readability & contrast rules."""
     center_cols = center_cols or set()
+    highlight_rows = highlight_rows or set()
+    hl_bg = (
+        rgb_from_hex(highlight_color)
+        if isinstance(highlight_color, str)
+        else (highlight_color or theme.surface_soft)
+    )
     total_w = sum(col_widths)
     total_h = row_height_header + len(rows) * row_height_body
     shp = slide.shapes.add_table(len(rows) + 1, len(headers), Inches(x), Inches(y), Inches(total_w), Inches(total_h))
@@ -731,11 +739,14 @@ def add_styled_table(
 
     bdr_hex = rgb_to_hex(theme.border)
     for ri, row in enumerate(rows):
-        bg = theme.canvas if ri % 2 == 0 else theme.row_alt
+        if ri in highlight_rows:
+            bg = hl_bg
+        else:
+            bg = theme.canvas if ri % 2 == 0 else theme.row_alt
         for ci, val in enumerate(row):
             c = tbl.cell(ri + 1, ci)
             set_cell_border_horizontal(c, bdr_hex, None, "4")
-            is_bold = bold_first_col and ci == 0
+            is_bold = (bold_first_col and ci == 0) or (ri in highlight_rows and ci == 0)
             style_table_cell(
                 c,
                 val,
@@ -1061,10 +1072,26 @@ def add_picture_fit(
     box_h: float,
     auto_trim: bool = False,
     trimmed_out_path: str | pathlib.Path | None = None,
+    snap_bg_hex: str | None = None,
+    snap_tolerance: int = 22,
 ):
     """Insert image centered inside bounding box preserving exact aspect ratio."""
     target_path = pathlib.Path(img_path)
-    if auto_trim:
+    if snap_bg_hex:
+        import snap_canvas_bg as _scb
+
+        dst = pathlib.Path(trimmed_out_path) if trimmed_out_path else target_path.with_name(f"seamless_{target_path.stem}.png")
+        _scb.snap_exterior_background(
+            target_path,
+            dst,
+            target_rgb=_scb.parse_hex_rgb(snap_bg_hex),
+            tolerance=snap_tolerance,
+            crop_pad=24 if auto_trim else None,
+        )
+        target_path = dst
+        with Image.open(target_path) as im:
+            iw, ih = im.size
+    elif auto_trim:
         dst = pathlib.Path(trimmed_out_path) if trimmed_out_path else target_path.with_name(f"trimmed_{target_path.stem}.png")
         iw, ih = trim_white_border(target_path, dst)
         target_path = dst
@@ -1096,6 +1123,7 @@ def configure_matplotlib_theme(theme: ThemeTokens = STAN_DEFAULT_THEME) -> dict[
     plt.rcParams["savefig.dpi"] = 300
     plt.rcParams["axes.spines.top"] = False
     plt.rcParams["axes.spines.right"] = False
+    plt.rcParams["text.parse_math"] = False
     return {
         "primary": theme.primary_hex,
         "secondary": theme.secondary_hex,
