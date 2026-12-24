@@ -1,0 +1,21 @@
+# Changelog (`my-gang-2627`)
+
+All notable changes verified from Git history in `adamfadhlurahman/my-gang-2627`.
+
+## `v1.2.0` (2026-12-24) - Smart PDF Reader
+- Added MIT-licensed `scripts/read_pdf_smart.py`: TOC/scan-density inspection (`--toc`), 2-column reading order (`pymupdf4llm` -> `pymupdf` -> `pypdf`), ligature/hyphen/running-header cleanup, `[p. N]` anchors, `pdfplumber` Markdown tables (`--tables`), and scanned PDF gate (`[NEEDS_OCR]` + `--render-png`).
+- Updated `requirements.txt` (`pdfplumber`, `pypdf`, safe `pymupdf4llm==0.3.4` note for Python 3.14+/3.15+), `AGENTS.md`, `THIRD_PARTY_NOTICES.md`, and `README.md`.
+
+## `v1.1.0` (2026-12-19) - PPTX & Canva Cross-Track Editorial Craft
+- Synced `v1.6.2` craft floor: `scripts/snap_canvas_bg.py`, `pptx_kit.py` (`highlight_rows`, `snap_bg_hex`, `text.parse_math = False`), `verify_pptx.py` (blocks fake `|` pipe tables, warns raw ASCII math & all-bold walls), and `canva-craft-playbook.md`.
+
+## `v1.0.2` (2026-12-18) - Logbook & OOXML Reliability
+- Fixed 6-column Logbook layout, OOXML schema ordering, and cross-drive temporary file replacement.
+
+## `v1.0.1` (2026-12-14) - Output Guard & Research Skills
+- Added SHA-256 anti-overwrite protection (`output_guard.py`) and mandatory confirmation rules.
+- Bundled 7 quantitative/econometrics and research-design skills (`17` skills total).
+- Clarified local-only scope (no Notion template or video walkthrough bundle).
+
+## `v1.0.0` (2026-12-14) - Initial Public Release
+- Local-first AGY/AI internship starter kit (`KEP-276/PKN/2025`): Proposal, 15+ CPMK/RPL mapping, 7 DOCX administrative forms, Word Report + Zotero, and PPTX/Canva slides.
