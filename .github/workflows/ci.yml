@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Byte-compile Python scripts
+        run: python -m compileall -q scripts
+
+      - name: Validate JSON schemas and configs
+        run: |
+          python -c "
+          import json, pathlib
+          files = list(pathlib.Path('.').rglob('*.json'))
+          files = [p for p in files if '.git' not in p.parts]
+          assert files, 'No JSON files found'
+          for p in files:
+              json.loads(p.read_text(encoding='utf-8-sig'))
+          print(f'JSON_OK: {len(files)} files')
+          "
+
+      - name: Smoke-test output_guard and milestone notice
+        run: |
+          python -c "
+          import json, os, pathlib, subprocess, sys, tempfile
+          og = 'scripts/output_guard.py'
+          with tempfile.TemporaryDirectory() as td:
+              env_q = dict(os.environ, NO_TIP='1')
+              r0 = subprocess.run([sys.executable, og, 'milestone', 'report_final_ready', '--workspace', td], env=env_q, capture_output=True, text=True)
+              assert r0.returncode == 0 and not r0.stdout.strip()
+              r1 = subprocess.run([sys.executable, og, 'milestone', 'report_final_ready', '--workspace', td], capture_output=True, text=True)
+              assert r1.returncode == 0 and 'saweria.co/adamfadhlurahman' in r1.stdout
+              r2 = subprocess.run([sys.executable, og, 'milestone', 'report_final_ready', '--workspace', td], capture_output=True, text=True)
+              assert r2.returncode == 0 and not r2.stdout.strip()
+              r3 = subprocess.run([sys.executable, og, 'status', '--workspace', td], capture_output=True, text=True)
+              assert r3.returncode == 0
+              data = json.loads((pathlib.Path(td) / '.kit_output_manifest.json').read_text(encoding='utf-8'))
+              assert 'report_final_ready' in data.get('shown_milestones', {})
+          print('OUTPUT_GUARD_OK')
+          "
+
+      - name: Check license files and hygiene
+        run: |
+          python -c "
+          import pathlib
+          for req in ('LICENSE', 'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'README.md'):
+              assert pathlib.Path(req).exists(), f'Missing {req}'
+          cl = pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8')
+          assert '\u2014' not in cl, 'Em-dash found in CHANGELOG.md'
+          print('HYGIENE_OK')
+          "

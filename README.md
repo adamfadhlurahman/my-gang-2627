@@ -1,5 +1,10 @@
 # My-Gang 2627 — AI Internship Starter Kit (STUN Edition)
 
+[![CI](https://github.com/adamfadhlurahman/my-gang-2627/actions/workflows/ci.yml/badge.svg)](https://github.com/adamfadhlurahman/my-gang-2627/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/adamfadhlurahman/my-gang-2627?color=brightgreen)](https://github.com/adamfadhlurahman/my-gang-2627/releases/latest)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 An end-to-end automated internship documentation, CPMK/RPL mapping, administrative form generation, report writing, and presentation system powered by **Antigravity (AGY)** and tailored for **STUN** students under **`KEP-276/PKN/2025`** (built for D-IV Akuntansi Sektor Publik and adaptable to any study program).
 
 Designed specifically for **complete beginners with zero prior knowledge of AI agents, Git, or Python**, whether you are **starting before your internship with no Proposal yet ("from zero")**, **currently interning with raw daily logs or Excel notes**, or **finishing up and needing submission-ready Word reports, 7 official forms, live Zotero citations, and editable presentation slides**.
