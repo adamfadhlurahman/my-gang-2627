@@ -16,6 +16,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import os
 import pathlib
 import shutil
 import sys
@@ -23,6 +24,7 @@ from typing import Any
 
 MANIFEST_NAME = ".kit_output_manifest.json"
 BACKUP_DIR_NAME = ".kit_backup_outputs"
+SAWERIA_URL = "https://saweria.co/adamfadhlurahman"
 
 
 def resolve_workspace_root(workspace_root: pathlib.Path | str | None = None) -> pathlib.Path:
@@ -140,20 +142,73 @@ def record_output(
     save_manifest(ws_root, manifest)
 
 
+def maybe_emit_milestone_notice(
+    milestone_key: str,
+    label: str = "",
+    lang: str = "id",
+    workspace_root: pathlib.Path | str | None = None,
+    quiet: bool = False,
+) -> bool:
+    """Emit a polite, optional creator-support note at most once per major milestone.
+
+    Persists shown keys in `.kit_output_manifest.json["shown_milestones"]` so a
+    milestone note never repeats on subsequent rebuilds. Set `NO_TIP=1` to mute.
+    """
+    if quiet or os.environ.get("NO_TIP", "").strip().lower() in ("1", "true", "yes"):
+        return False
+    key = (milestone_key or "").strip()
+    if not key:
+        return False
+    ws_root = resolve_workspace_root(workspace_root)
+    manifest = load_manifest(ws_root)
+    shown = manifest.get("shown_milestones")
+    if not isinstance(shown, dict):
+        shown = {}
+    if key in shown:
+        return False
+    shown[key] = datetime.datetime.now().isoformat(timespec="seconds")
+    manifest["shown_milestones"] = shown
+    save_manifest(ws_root, manifest)
+
+    nice_label = label.strip() or key.replace("_", " ")
+    if lang.lower().startswith("en"):
+        msg = (
+            f"\n[Note] If this kit helped you reach {nice_label} more smoothly, "
+            f"optional creator support is appreciated (the kit remains free): {SAWERIA_URL}"
+        )
+    else:
+        msg = (
+            f"\n[Catatan] Jika kit ini membantu menyelesaikan {nice_label} dengan lebih ringan, "
+            f"kamu bisa ikut mendukung biaya token AI pengembang (opsional, kit tetap gratis): {SAWERIA_URL}"
+        )
+    print(msg)
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Inspect `.kit_output_manifest.json` overwrite protection state.")
-    parser.add_argument("action", choices=("status", "check"), nargs="?", default="status")
-    parser.add_argument("target", type=pathlib.Path, nargs="?", default=None)
+    parser.add_argument("action", choices=("status", "check", "milestone"), nargs="?", default="status")
+    parser.add_argument("target", type=str, nargs="?", default=None)
     parser.add_argument("--workspace", type=pathlib.Path, default=None)
+    parser.add_argument("--label", default="", help="Human-readable milestone label for 'milestone' action")
+    parser.add_argument("--lang", default="id", help="Notice language ('id' or 'en')")
+    parser.add_argument("--quiet", action="store_true", help="Suppress milestone notice output")
     args = parser.parse_args()
 
     ws_root = resolve_workspace_root(args.workspace)
+    if args.action == "milestone":
+        if not args.target:
+            print("ERROR: Specify milestone key for 'milestone'.", file=sys.stderr)
+            return 1
+        maybe_emit_milestone_notice(args.target, label=args.label, lang=args.lang, workspace_root=ws_root, quiet=args.quiet)
+        return 0
     if args.action == "check":
         if not args.target:
             print("ERROR: Specify target path for 'check'.", file=sys.stderr)
             return 1
-        check_overwrite_allowed(args.target, ws_root, force=False)
-        print(f"[GUARD_OK] Safe to build -> {_manifest_key(args.target, ws_root)}")
+        target_p = pathlib.Path(args.target)
+        check_overwrite_allowed(target_p, ws_root, force=False)
+        print(f"[GUARD_OK] Safe to build -> {_manifest_key(target_p, ws_root)}")
         return 0
 
     manifest = load_manifest(ws_root)
