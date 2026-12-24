@@ -50,3 +50,9 @@ Your job is to guide the user smoothly from raw internship notes/experiences to:
    - Enforce [`pkn-stan-magang-writer`](./.agents/skills/pkn-stan-magang-writer/SKILL.md) and [`humanizer-indonesia`](./.agents/skills/humanizer-indonesia/SKILL.md) on every draft before building `.docx`.
    - Enforce [`magang-pptx-builder`](./.agents/skills/magang-pptx-builder/SKILL.md) (supporting **3 Design Tracks**: Default PKN STAN Editorial Navy-Gold, Adaptasi Template `.pptx`/Screenshot di `templates/custom_pptx_reference/`, dan [`canva-magang-studio`](./.agents/skills/canva-magang-studio/SKILL.md) untuk link Canva) plus wajib lolos `verify_pptx.py` dan QA visual `render_pptx_qa.py`.
    - **Anti-Overwrite Output Guard (`output_guard.py`):** Every generated `.docx`/`.pptx` has its SHA-256 digest stored in `.kit_output_manifest.json`. If a student manually edits a built file (or an existing file predates the manifest), `build_magang_docx.py`, `build_forms_docx.py`, `build_magang_pptx.py`, and `update_word_fields.py` abort with exit code `2` (`[GUARD_BLOCKED]`). Never pass `--force` without asking the student first.
+
+## Smart PDF Reading Rule (`scripts/read_pdf_smart.py`)
+- For PDFs > 10 pages, run `python scripts/read_pdf_smart.py <file.pdf> --toc` first to inspect TOC and scan density.
+- Extract targeted pages with `--pages "1-5,12"` (uses `pymupdf4llm` -> 2-col `pymupdf` -> `pypdf`, cleans ligatures/headers, adds `[p. N]` anchors).
+- Use `--tables` (`pdfplumber`, MIT) for regression, financial, or regulatory annex tables.
+- If output prints `[NEEDS_OCR]`, NEVER guess content: pass `--render-png <dir>` and inspect the rendered PNGs visually.

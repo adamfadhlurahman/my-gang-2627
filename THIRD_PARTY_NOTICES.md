@@ -47,3 +47,8 @@ The **AGY Magang Starter Kit** combines original internship documentation, form-
 * **Upstream Repository:** <https://github.com/canva-sdks/canva-skills>
 * **License:** **Apache License 2.0** — Copyright Canva
 * **Location in This Repo:** `.agents/skills/canva-magang-studio/` (original Apache-2.0 `LICENSE` and `NOTICE` preserved inside).
+
+## External PDF Dependencies (Installed via pip, Not Bundled)
+- `pdfplumber` (MIT License) for structured Markdown table extraction.
+- `pypdf` (BSD-3-Clause License) as pure-Python fallback.
+- `pymupdf` & optional `pymupdf4llm` (AGPL-3.0, Artifex Software) invoked strictly as external user-installed Python packages (no AGPL source code is copied or vendored in this MIT repository).
