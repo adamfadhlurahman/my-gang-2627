@@ -1,0 +1,14 @@
+# Optional AGPL-3.0 PDF Acceleration Packages (NOT required by default)
+#
+# LICENSE NOTICE (AGPL-3.0, Artifex Software):
+# Both `pymupdf` and `pymupdf4llm` are dual-licensed under AGPL-3.0 or a
+# commercial license from Artifex Software. Personal/local student execution
+# generally does not trigger network source-disclosure obligations; however,
+# anyone bundling these packages into a hosted SaaS or commercial service
+# MUST review AGPL-3.0 compliance or obtain a commercial license first.
+# Default permissive PDF reading (`pdfplumber` MIT + `pypdf` BSD-3-Clause)
+# lives in requirements.txt and works without this file.
+
+pymupdf>=1.24.0
+# Use ==0.3.4 on Python 3.14+/3.15+ (avoids missing onnxruntime wheel):
+# pymupdf4llm==0.3.4

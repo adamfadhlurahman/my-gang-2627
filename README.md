@@ -112,9 +112,22 @@ All PDF workflows route through an MIT-licensed, layout-aware PDF reader instead
 - **Precision Tables (`--tables`):** Extracts regression, financial, and regulatory annex tables into clean Markdown via `pdfplumber` (MIT).
 - **Scanned PDF Safety Gate:** Automatically flags image-only PDFs with `[NEEDS_OCR]` and exports PNG pages (`--render-png <dir>`) for vision inspection instead of guessing from empty text.
 
-*(No AGPL code is bundled; `pymupdf` and optional `pymupdf4llm==0.3.4` for Python 3.14+/3.15+ are invoked solely as external pip dependencies. See `THIRD_PARTY_NOTICES.md`.)*
+*(Permissive defaults in `requirements.txt`: `pdfplumber` (MIT) & `pypdf` (BSD-3-Clause). Optional `pymupdf` / `pymupdf4llm==0.3.4` (AGPL-3.0) live separately in `requirements-agpl-optional.txt` so commercial operators can avoid AGPL exposure. See `THIRD_PARTY_NOTICES.md`.)*
 
 ## License & Third-Party Attributions
 
-* **Original Starter Kit Components:** See [`LICENSE`](./LICENSE).
-* **Open-Source Skills & Attributions:** Integrates permissive open-source agent skills licensed under **MIT**, **Apache License 2.0**, and **CC0 1.0 Universal** (`humanizer-indonesia` by Pribadi Mumpuni Adhi, `ai-research-skills` by Wenyu Chiou, `canva-skills` by Canva, and `EconAgentSkills` by Jonas Weinert). Full copyright notices, upstream links, and license texts are preserved in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+* **Original Starter Kit Components:** Licensed under the **MIT License** ([`LICENSE`](./LICENSE)), Copyright (c) 2026 Adam Fadhlurahman.
+* **Bundled Open-Source Skills:** Every third-party skill keeps its original copyright header and `LICENSE` / `NOTICE` file intact inside `.agents/skills/`. Full details live in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md):
+
+| Upstream Project | Author / Maintainer | License | Bundled Modules |
+| :--- | :--- | :--- | :--- |
+| [`adhiprib/humanizer-indonesia`](https://github.com/adhiprib/humanizer-indonesia) | Pribadi Mumpuni Adhi (`@adhiprib`) | **MIT License** | `.agents/skills/humanizer-indonesia/` |
+| [`WenyuChiou/ai-research-skills`](https://github.com/WenyuChiou/ai-research-skills) | Wenyu Chiou (`@WenyuChiou`) | **MIT License** | `academic-writing-skills`, `paper-summarize`, `paper-review`, `gap-to-topic`, `research-design-helper`, `research-hub/references/` |
+| [`JonasWeinert/EconAgentSkills`](https://github.com/JonasWeinert/EconAgentSkills) | Jonas Weinert (`@JonasWeinert`) | **CC0 1.0 Universal** | `lit-review-assistant`, `working-with-data`, `python-panel-data`, `r-econometrics`, `stata-regression`, `econ-visualization` |
+| [`canva-sdks/canva-skills`](https://github.com/canva-sdks/canva-skills) | Canva | **Apache License 2.0** | `.agents/skills/canva-magang-studio/` (`LICENSE` & `NOTICE` preserved) |
+
+---
+
+## Support (Optional)
+
+This kit is 100% free & MIT-licensed. If it saves you time preparing your internship report and forms, optional creator support for AI token & testing costs is always appreciated via [Saweria](https://saweria.co/adamfadhlurahman).

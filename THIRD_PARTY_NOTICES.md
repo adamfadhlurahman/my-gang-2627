@@ -51,4 +51,4 @@ The **AGY Magang Starter Kit** combines original internship documentation, form-
 ## External PDF Dependencies (Installed via pip, Not Bundled)
 - `pdfplumber` (MIT License) for structured Markdown table extraction.
 - `pypdf` (BSD-3-Clause License) as pure-Python fallback.
-- `pymupdf` & optional `pymupdf4llm` (AGPL-3.0, Artifex Software) invoked strictly as external user-installed Python packages (no AGPL source code is copied or vendored in this MIT repository).
+- `pymupdf` & optional `pymupdf4llm` (AGPL-3.0, Artifex Software) listed separately in `requirements-agpl-optional.txt` and invoked strictly as optional external user-installed Python packages (no AGPL source code is copied or vendored in this MIT repository).
