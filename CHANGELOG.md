@@ -2,6 +2,14 @@
 
 All notable changes verified from Git history in `adamfadhlurahman/my-gang-2627`.
 
+## `v1.2.1` (2026-12-26) - Open-Access-First Auto-Download & Local-PDF Citation Gate
+- **Upgraded `scripts/search_papers.py` v2.0 (MIT, stdlib-only):**
+  - Defaults now enforce `--oa-only` ON and auto-download verified `%PDF-` full-text files straight into **`01. Mitra & Referensi/`** (`--download` ON by default; override: `--include-paywalled` / `--no-download`).
+  - Added 5-layer legal OA waterfall: ALL OpenAlex `locations[]`, repository URL transforms (`arXiv`, `Europe PMC`/`PMC`, `bioRxiv`/`medRxiv`, `HAL`, `OJS` view->download), Semantic Scholar Graph API, optional Unpaywall (`--unpaywall-email` / `UNPAYWALL_EMAIL`), and OJS/DSpace `citation_pdf_url` discovery.
+  - Enforced strict `%PDF-` magic-header + `>= 10 KB` verification (rejects HTML/paywall pages), atomic writes, and `LOCAL_CACHED` deduplication.
+  - Added `01. Mitra & Referensi/_download_manifest.json` and gated `zotero_map.json`/`.ris`/`.bib` exports to **verified local PDFs only** by default (`--export-unverified` to override).
+- **Local-First Paper Gate (`AGENTS.md`, `.agents/rules/magang-guard.md`):** agents must read downloaded PDFs from disk via `read_pdf_smart.py`; **no local PDF = no cite** unless uploaded by the student or explicitly approved as `[ABSTRACT_ONLY]`.
+
 ## `v1.2.0` (2026-12-24) - Smart PDF Reader
 - Added MIT-licensed `scripts/read_pdf_smart.py`: TOC/scan-density inspection (`--toc`), 2-column reading order (`pymupdf4llm` -> `pymupdf` -> `pypdf`), ligature/hyphen/running-header cleanup, `[p. N]` anchors, `pdfplumber` Markdown tables (`--tables`), and scanned PDF gate (`[NEEDS_OCR]` + `--render-png`).
 - Updated `requirements.txt` (`pdfplumber`, `pypdf`, safe `pymupdf4llm==0.3.4` note for Python 3.14+/3.15+), `AGENTS.md`, `THIRD_PARTY_NOTICES.md`, and `README.md`.
