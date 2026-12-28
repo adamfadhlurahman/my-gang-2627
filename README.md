@@ -109,7 +109,7 @@ Once your `Laporan_Magang.docx` is finalized, **My-Gang 2627** generates a 100% 
 All PDF workflows route through an MIT-licensed, layout-aware PDF reader instead of raw text dumping:
 - **TOC & Scan Density First (`--toc`):** Inspects bookmarks, page count, and character density before reading large 50-300+ page guidelines or regulations.
 - **Multi-Column & Layout Fidelity (`--pages "1-5,12"`):** Priority waterfall (`pymupdf4llm` -> 2-column block-sorted `pymupdf` -> `pypdf`) with ligature cleanup, broken-hyphen rejoining, running header/footer stripping, and `[p. N]` citation anchors.
-- **Precision Tables (`--tables`):** Extracts regression, financial, and regulatory annex tables into clean Markdown via `pdfplumber` (MIT).
+- **Precision Tables + Automated QA (`--tables`, `--stitch-tables`, `--strict-tables`, `--json`):** Extracts regression, financial, and regulatory tables purely via `pdfplumber` (MIT, zero `pymupdf` needed), validates pre-padding row widths, merged-cell `colspan`/`rowspan` gaps, sparse fill, numeric-column drift, collapsed multi-number cells, and consecutive-page splits (`repeated_header` / `headerless_continuation`), and exits `2` on `TABLE_NEEDS_VISUAL_CHECK` under `--strict-tables`.
 - **Scanned PDF Safety Gate:** Automatically flags image-only PDFs with `[NEEDS_OCR]` and exports PNG pages (`--render-png <dir>`) for vision inspection instead of guessing from empty text.
 
 *(Permissive defaults in `requirements.txt`: `pdfplumber` (MIT) & `pypdf` (BSD-3-Clause). Optional `pymupdf` / `pymupdf4llm==0.3.4` (AGPL-3.0) live separately in `requirements-agpl-optional.txt` so commercial operators can avoid AGPL exposure. See `THIRD_PARTY_NOTICES.md`.)*

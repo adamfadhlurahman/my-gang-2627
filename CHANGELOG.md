@@ -2,6 +2,12 @@
 
 All notable changes verified from Git history in `adamfadhlurahman/my-gang-2627`.
 
+## `v1.2.2` (2026-12-28) - Smart PDF Reader v2.0 (Automated Table QA & Page-Split Detection)
+- **Upgraded `scripts/read_pdf_smart.py` v2.0 (MIT):**
+  - Removed unnecessary `pymupdf` import from `--tables` so table extraction runs purely on `pdfplumber` (MIT, zero AGPL dependency required).
+  - Added `validate_table()` running **before** Markdown right-padding: flags `ragged_rows`, `merged_cell_suspect` (header `colspan` / body `rowspan` `None` gaps), `high_empty_ratio`, `numeric_drift` (shifted prose or collapsed adjacent decimal numbers), `empty_header`, and `single_col_table`.
+  - Added `detect_page_splits()` (`repeated_header` / `headerless_continuation`), opt-in `--stitch-tables` (merges verified `repeated_header` chains with `[p. X-Y]` provenance), `--json` for `--tables`, and `--strict-tables` (exit code `2` on `TABLE_NEEDS_VISUAL_CHECK`).
+
 ## `v1.2.1` (2026-12-26) - Open-Access-First Auto-Download & Local-PDF Citation Gate
 - **Upgraded `scripts/search_papers.py` v2.0 (MIT, stdlib-only):**
   - Defaults now enforce `--oa-only` ON and auto-download verified `%PDF-` full-text files straight into **`01. Mitra & Referensi/`** (`--download` ON by default; override: `--include-paywalled` / `--no-download`).
