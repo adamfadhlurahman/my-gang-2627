@@ -2,6 +2,14 @@
 
 All notable changes verified from Git history in `adamfadhlurahman/my-gang-2627`.
 
+## `v1.3.0` (2026-12-31) - Quantitative & Qualitative App Bridges (Layer 1 Bundles + Layer 2 MCP Guide)
+- **Layer 1: Built-in "Verify-Your-Own-App" Exporters (Zero MCP Required):**
+  - Added `scripts/export_quant_bundle.py` (MIT): runnable bundles for **Stata** (`.dta` + `.do`), **SPSS** (`.sav` via optional `pyreadstat` + `.sps`), **EViews** (`.xlsx` + `.prg`), **R / RStudio / Jamovi / JASP** (`.csv` + `.R`), and **SmartPLS** (`.csv` + `model_spec.md`).
+  - Added `scripts/export_qual_bundle.py` (MIT, 100% stdlib): open-standard **REFI-QDA** packages (`project.qdpx` + `codebook.qdc`) for **NVivo, ATLAS.ti, MAXQDA, and QualCoder** (plus `coding_matrix.csv` for **Dedoose/Excel**) with XML GUID validation and exact character-offset `PlainTextSelection`.
+- **Layer 2: Optional Live MCP Guide & Auto-Detection:**
+  - Added `docs/QUANT_QUAL_APPS.md` documenting license-verified MIT MCP servers and honest commercial/`LGPL-3.0` licensing notes.
+  - Updated `scripts/setup_check.py` to detect locally installed desktop quant/qual apps and optional `pyreadstat`.
+
 ## `v1.2.2` (2026-12-28) - Smart PDF Reader v2.0 (Automated Table QA & Page-Split Detection)
 - **Upgraded `scripts/read_pdf_smart.py` v2.0 (MIT):**
   - Removed unnecessary `pymupdf` import from `--tables` so table extraction runs purely on `pdfplumber` (MIT, zero AGPL dependency required).
